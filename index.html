@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0d12"><link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./styles.css"><title>ENTRY FINDER</title></head>
+<body><main class="shell">
+<header class="topbar"><div><div class="eyebrow">NEXT-DAY MARKET DASHBOARD</div><h1>ENTRY FINDER</h1></div><button id="resetFinder" class="quiet" aria-label="Reset all values" title="Reset all values">&#8635;</button></header>
+<nav class="tabs" role="tablist"><button class="tab active" data-tab="finder" role="tab" aria-selected="true">LAST NIFTY</button><button class="tab" data-tab="opening" role="tab" aria-selected="false">CURRENT NIFTY</button></nav>
+<section id="finder" class="panel active" role="tabpanel">
+<div class="hero card"><div class="hero-top"><div class="hero-main"><span class="eyebrow">NEXT-DAY STRIKE</span><div class="hero-strike-row"><h2 id="heroStrike">—</h2><span id="heroBias" class="badge">WAITING FOR DATA</span></div></div><div class="hero-pivots"><div><small>PIVOT P</small><strong id="heroP">—</strong></div><div><small>R1</small><strong id="heroR1">—</strong></div><div><small>S1</small><strong id="heroS1">—</strong></div></div></div></div>
+<div class="layout finder-layout">
+  <article class="card market-setup-card"><div class="section-head"><div><span class="eyebrow">01 · MARKET SETUP</span><h2>Previous session</h2></div><span id="historyStatus" class="muted">Loading previous session…</span></div><div class="market-inputs"><div class="controls"><label>Underlying<select id="underlying"><option>NIFTY 50</option><option>BANKNIFTY</option><option>SENSEX</option></select></label><label>Gap %<input id="finderGap" type="number" step="0.1" value="0.5"></label></div><div class="ohlc" id="spotInputs"></div></div></article>
+  <div class="option-pair">
+    <article class="card option-card call"><div class="section-head"><div><span class="eyebrow">02 · CALL / CE</span><h2>Option levels</h2></div><span class="atm-strike"><small>ATM STRIKE</small><strong id="ceAtmStrike">—</strong></span></div><div class="ohlc" id="ceInputs"></div><div class="levels" id="ceLevels"></div></article>
+    <article class="card option-card put"><div class="section-head"><div><span class="eyebrow">03 · PUT / PE</span><h2>Option levels</h2></div><span class="atm-strike"><small>ATM STRIKE</small><strong id="peAtmStrike">—</strong></span></div><div class="ohlc" id="peInputs"></div><div class="levels" id="peLevels"></div></article>
+  </div>
+  <article class="card signal-card"><div class="section-head"><div><span class="eyebrow">04 · SIGNAL ALIGNMENT</span><h2>Direction check</h2></div><span id="directionResult" class="badge">UNRESOLVED</span></div><div class="signals"><div><small>PIVOT</small><strong id="sigPivot">—</strong></div><div><small>SWING</small><strong id="sigSwing">—</strong></div><div><small>ANALYSER</small><strong id="sigAnalyser">—</strong></div><div><small>CALL STRENGTH</small><strong id="sigStrength">—</strong></div></div></article>
+</div>
+</section>
+<section id="opening" class="panel" role="tabpanel" hidden>
+  <div class="hero card opening-hero">
+    <div class="hero-top">
+      <div class="hero-main"><span class="eyebrow">CURRENT NIFTY · ATM STRIKE</span><div class="hero-strike-row"><h2 id="atmStrike" class="hero-strike neutral">—</h2><span id="openingHeroBias" class="badge">WAITING FOR DATA</span></div></div>
+      <div class="hero-pivots">
+        <div><small>PIVOT P</small><strong id="openingHeroP">—</strong></div>
+        <div><small>R1</small><strong id="openingHeroR1">—</strong></div>
+        <div><small>S1</small><strong id="openingHeroS1">—</strong></div>
+      </div>
+    </div>
+  </div>
+  <div class="layout current-layout">
+    <article class="card current-market-card">
+      <div class="section-head">
+        <div><span class="eyebrow">01 · MARKET SETUP</span><h2>Today 9:15 OHLC</h2></div>
+        <span id="currentSessionStatus" class="muted">Loading today's 9:15 OHLC…</span>
+      </div>
+      <div class="market-inputs">
+        <div class="controls">
+          <label>Underlying<select id="openingUnderlying"><option>NIFTY 50</option><option>BANKNIFTY</option><option>SENSEX</option></select></label>
+          <label>Option entry gap %<input id="openingGap" type="number" value="0.5" step="0.1"></label>
+        </div>
+        <div class="ohlc" id="openingInputs"></div>
+      </div>
+    </article>
+    <div class="option-pair opening-options">
+      <article class="card option-card call"><div class="section-head"><div><span class="eyebrow">02 · CALL / CE</span><h2>Option levels</h2></div><span class="atm-strike"><small>ATM STRIKE</small><strong id="openingCeAtmStrike">—</strong></span></div><div class="ohlc" id="openingCeInputs"></div><div class="levels" id="openingCeLevels"></div></article>
+      <article class="card option-card put"><div class="section-head"><div><span class="eyebrow">03 · PUT / PE</span><h2>Option levels</h2></div><span class="atm-strike"><small>ATM STRIKE</small><strong id="openingPeAtmStrike">—</strong></span></div><div class="ohlc" id="openingPeInputs"></div><div class="levels" id="openingPeLevels"></div></article>
+    </div>
+    <article class="card current-signal-card">
+      <div class="section-head"><div><span class="eyebrow">04 · SIGNAL ALIGNMENT</span><h2>Direction check</h2></div><span id="openingDirectionResult" class="badge">UNRESOLVED</span></div>
+      <div class="signals">
+        <div><small>PIVOT</small><strong id="openingSigPivot">—</strong></div>
+        <div><small>SWING</small><strong id="openingSigSwing">—</strong></div>
+        <div><small>ANALYSER</small><strong id="openingSigAnalyser">—</strong></div>
+        <div><small>CALL STRENGTH</small><strong id="openingSigStrength">—</strong></div>
+      </div>
+    </article>
+  </div>
+</section>
+<footer>Educational calculator · No broker connection or order placement · Validate all inputs before use</footer></main><script type="module" src="./app.js"></script></body></html>

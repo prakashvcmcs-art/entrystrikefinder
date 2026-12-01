@@ -1,0 +1,20 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/underlying-ohlc"
+  to = "/.netlify/functions/underlying-ohlc"
+  status = 200
+
+[[redirects]]
+  from = "/api/underlying-opening"
+  to = "/.netlify/functions/underlying-opening"
+  status = 200
